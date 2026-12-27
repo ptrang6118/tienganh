@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn tập Cuối kỳ I – Tiếng Anh 7</title>
+<style>
+  :root{
+    --bg:#f4f7fb; --card:#ffffff; --primary:#2563eb; --primary-dark:#1d4ed8;
+    --ok:#16a34a; --ok-bg:#dcfce7; --bad:#dc2626; --bad-bg:#fee2e2;
+    --warn:#d97706; --warn-bg:#fef3c7; --text:#1f2937; --muted:#6b7280;
+    --border:#e5e7eb; --shadow:0 4px 14px rgba(0,0,0,.08);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+    background:var(--bg); color:var(--text); line-height:1.55;
+  }
+  header{
+    background:linear-gradient(135deg,#2563eb,#7c3aed); color:#fff;
+    padding:22px 16px; text-align:center; box-shadow:var(--shadow);
+  }
+  header h1{margin:0 0 6px; font-size:1.5rem}
+  header p{margin:0; opacity:.9; font-size:.95rem}
+
+  .container{max-width:980px; margin:0 auto; padding:18px 14px 60px}
+
+  /* Tabs */
+  .tabs{display:flex; gap:10px; justify-content:center; margin:18px 0 8px; flex-wrap:wrap}
+  .tab-btn{
+    border:none; cursor:pointer; padding:12px 22px; border-radius:12px;
+    font-size:1rem; font-weight:600; background:#e5e7eb; color:#374151;
+    transition:.2s; box-shadow:var(--shadow);
+  }
+  .tab-btn.active{background:var(--primary); color:#fff}
+  .tab-btn:hover:not(.active){background:#d1d5db}
+
+  /* Progress */
+  .progress-wrap{
+    background:var(--card); border-radius:14px; padding:14px 16px; margin:14px 0;
+    box-shadow:var(--shadow); display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+  }
+  .progress-bar{flex:1; height:12px; background:#e5e7eb; border-radius:99px; overflow:hidden; min-width:160px}
+  .progress-fill{height:100%; width:0%; background:linear-gradient(90deg,#22c55e,#16a34a); transition:width .3s}
+  .progress-text{font-weight:700; font-size:.95rem; white-space:nowrap}
+
+  /* Section */
+  .section-title{
+    margin:26px 0 10px; font-size:1.15rem; font-weight:800; color:var(--primary-dark);
+    border-left:5px solid var(--primary); padding-left:10px;
+  }
+
+  /* Question card */
+  .q-card{
+    background:var(--card); border-radius:14px; padding:16px 18px; margin:12px 0;
+    box-shadow:var(--shadow); border:1px solid var(--border);
+  }
+  .q-num{font-weight:800; color:var(--primary-dark); margin-right:6px}
+  .q-text{font-weight:600; margin-bottom:10px}
+  .q-trans{color:var(--muted); font-size:.92rem; font-style:italic; margin-bottom:10px}
+  .options{display:flex; flex-direction:column; gap:8px}
+  .opt{
+    display:flex; align-items:flex-start; gap:10px; padding:10px 12px; border-radius:10px;
+    border:1.5px solid var(--border); cursor:pointer; background:#fafafa; transition:.15s;
+  }
+  .opt:hover{border-color:var(--primary); background:#eff6ff}
+  .opt input{margin-top:3px; accent-color:var(--primary); cursor:pointer}
+  .opt.correct{border-color:var(--ok); background:var(--ok-bg)}
+  .opt.wrong{border-color:var(--bad); background:var(--bad-bg)}
+  .opt.disabled{pointer-events:none}
+  .opt .letter{font-weight:800; color:var(--primary-dark)}
+
+  .feedback{
+    margin-top:10px; padding:10px 12px; border-radius:10px; font-size:.95rem; display:none;
+  }
+  .feedback.show{display:block}
+  .feedback.correct{background:var(--ok-bg); color:#166534; border:1px solid #86efac}
+  .feedback.wrong{background:var(--bad-bg); color:#991b1b; border:1px solid #fca5a5}
+  .feedback .label{font-weight:800}
+  .feedback .trans{margin-top:6px; font-style:italic; color:#4b5563}
+  .feedback .explain{margin-top:6px; color:#374151}
+
+  /* Sign images */
+  .sign-img{max-width:170px; border-radius:10px; border:1px solid var(--border); margin:8px 0; display:block}
+
+  /* Buttons */
+  .btn{
+    border:none; cursor:pointer; padding:11px 20px; border-radius:10px; font-weight:700;
+    font-size:.97rem; transition:.15s; box-shadow:var(--shadow);
+  }
+  .btn-primary{background:var(--primary); color:#fff}
+  .btn-primary:hover{background:var(--primary-dark)}
+  .btn-ghost{background:#e5e7eb; color:#374151}
+  .btn-ghost:hover{background:#d1d5db}
+  .btn-danger{background:#ef4444; color:#fff}
+  .btn-danger:hover{background:#dc2626}
+  .btn-row{display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin:18px 0}
+
+  /* Result */
+  .result-box{
+    background:var(--card); border-radius:14px; padding:20px; margin:16px 0;
+    box-shadow:var(--shadow); text-align:center;
+  }
+  .score-big{font-size:2.2rem; font-weight:900; color:var(--primary-dark)}
+  .score-sub{color:var(--muted); margin-top:4px}
+  .hidden{display:none !important}
+
+  /* Writing answer */
+  .writing-card{background:var(--card); border-radius:14px; padding:16px 18px; margin:12px 0; box-shadow:var(--shadow); border:1px solid var(--border)}
+  .writing-card textarea{
+    width:100%; min-height:120px; padding:10px; border-radius:10px; border:1.5px solid var(--border);
+    font-family:inherit; font-size:.95rem; resize:vertical; margin-top:8px;
+  }
+  .sample-answer{
+    display:none; margin-top:10px; padding:10px 12px; border-radius:10px;
+    background:#f0fdf4; border:1px solid #86efac; color:#166534; font-size:.93rem;
+  }
+  .sample-answer.show{display:block}
+  .sample-answer b{display:block; margin-bottom:4px}
+
+  .conversation{font-size:.95rem; margin:8px 0; padding:8px 12px; background:#f8fafc; border-left:3px solid var(--primary); border-radius:6px}
+  .conversation div{margin:3px 0}
+  .conversation .who{font-weight:700; color:var(--primary-dark)}
+
+  @media(max-width:600px){
+    header h1{font-size:1.2rem}
+    .tab-btn{padding:10px 16px; font-size:.92rem}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📘 Ôn tập Cuối kỳ I – Tiếng Anh 7</h1>
+  <p>Trường THCS &amp; THPT Xuân Trường · Năm học 2026 – 2027</p>
+</header>
+
+<div class="container">
+
+  <div class="tabs">
+    <button class="tab-btn active" id="tabStudy" onclick="switchMode('study')">📖 Ôn tập</button>
+    <button class="tab-btn" id="tabTest" onclick="switchMode('test')">📝 Thi thử</button>
+  </div>
+
+  <div class="progress-wrap">
+    <span class="progress-text" id="progressText">Đã làm: 0/0</span>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <span class="progress-text" id="scoreText">Đúng: 0</span>
+  </div>
+
+  <div id="quizArea"></div>
+
+  <div class="btn-row">
+    <button class="btn btn-ghost" onclick="resetAll()">🔄 Làm lại từ đầu</button>
+    <button class="btn btn-primary" id="btnSubmit" onclick="submitTest()" style="display:none">✅ Nộp bài &amp; xem kết quả</button>
+  </div>
+
+  <div id="resultArea"></div>
+
+  <div class="section-title">✍️ Phần Viết (Tự luyện)</div>
+  <div id="writingArea"></div>
+
+</div>
+
+<script>
+/* =========================================================
+   DỮ LIỆU CÂU HỎI
+   ========================================================= */
+const QUESTIONS = [
+/* ---------- Exercise 1: Vocabulary & Grammar ---------- */
+{
+  id:1, section:"Exercise 1: Vocabulary & Grammar",
+  text:"This film is not ____ long as the film I watched last week.",
+  trans:"Bộ phim này không dài bằng bộ phim tôi đã xem tuần trước.",
+  options:["as","but","too"], answer:0,
+  explain:"Cấu trúc so sánh bằng: not as + adj + as. 'not as long as' = không dài bằng."
+},
+{
+  id:2, section:"Exercise 1: Vocabulary & Grammar",
+  text:"He drives as ____ his father does.",
+  trans:"Anh ấy lái xe cẩn thận như bố anh ấy.",
+  options:["careful as","more carefully","carefully as"], answer:2,
+  explain:"So sánh bằng với trạng từ: as + adv + as. 'drives' là động từ nên dùng trạng từ 'carefully'."
+},
+{
+  id:3, section:"Exercise 1: Vocabulary & Grammar",
+  text:"Water puppetry is one of the traditional ____ forms.",
+  trans:"Múa rối nước là một trong những loại hình nghệ thuật truyền thống.",
+  options:["music","art","sculpture"], answer:1,
+  explain:"'art forms' = loại hình nghệ thuật. Múa rối nước là một loại hình nghệ thuật truyền thống."
+},
+{
+  id:4, section:"Exercise 1: Vocabulary & Grammar",
+  text:"He ____ lots of songs very well.",
+  trans:"Anh ấy sáng tác rất nhiều bài hát rất hay.",
+  options:["composes","paints","takes"], answer:0,
+  explain:"'compose songs' = sáng tác bài hát. 'paint' = vẽ, 'take' = chụp/lấy."
+},
+{
+  id:5, section:"Exercise 1: Vocabulary & Grammar",
+  text:"Lisa likes the Vietnamese ____ songs such as \"Lý Ngựa Ô\" and \"Áo mới Cà Mau\".",
+  trans:"Lisa thích các bài hát dân ca Việt Nam như \"Lý Ngựa Ô\" và \"Áo mới Cà Mau\".",
+  options:["folk","jazz","pop"], answer:0,
+  explain:"'folk songs' = dân ca. Đây là các bài dân ca Việt Nam."
+},
+{
+  id:6, section:"Exercise 1: Vocabulary & Grammar",
+  text:"Music adds joyfulness to the atmosphere of a(n) ____.",
+  trans:"Âm nhạc thêm niềm vui vào không khí của một lễ hội.",
+  options:["exam","festival","parade"], answer:1,
+  explain:"'festival' = lễ hội, nơi âm nhạc tạo không khí vui tươi. 'exam' = kỳ thi (không phù hợp)."
+},
+{
+  id:7, section:"Exercise 1: Vocabulary & Grammar",
+  text:"The piano is her favorite ____.",
+  trans:"Đàn piano là nhạc cụ yêu thích của cô ấy.",
+  options:["song","puppet","music instrument"], answer:2,
+  explain:"'musical instrument' = nhạc cụ. Piano là một nhạc cụ."
+},
+{
+  id:8, section:"Exercise 1: Vocabulary & Grammar",
+  text:"____ is the art of forming solid objects by carving stone, etc.",
+  trans:"Điêu khắc là nghệ thuật tạo ra các vật thể rắn bằng cách chạm khắc đá, v.v.",
+  options:["Drawing","Sculpture","Photography"], answer:1,
+  explain:"'Sculpture' = điêu khắc (tạo vật thể rắn bằng chạm khắc). 'Drawing' = vẽ, 'Photography' = nhiếp ảnh."
+},
+{
+  id:9, section:"Exercise 1: Vocabulary & Grammar",
+  text:"This new video clip is not ____ as the original one.",
+  trans:"Video clip mới này không giống như bản gốc.",
+  options:["same","the same","different"], answer:1,
+  explain:"Cấu trúc: the same as. 'not the same as' = không giống như."
+},
+{
+  id:10, section:"Exercise 1: Vocabulary & Grammar",
+  text:"She looks ____ a famous actress.",
+  trans:"Cô ấy trông giống một nữ diễn viên nổi tiếng.",
+  options:["as","different","like"], answer:2,
+  explain:"'look like + noun' = trông giống như. 'look as' không đúng ngữ pháp ở đây."
+},
+{
+  id:11, section:"Exercise 1: Vocabulary & Grammar",
+  text:"This school uniform is ____ the uniforms in other schools. It is very special.",
+  trans:"Đồng phục trường này khác với đồng phục ở các trường khác. Nó rất đặc biệt.",
+  options:["different from","as normal as","like"], answer:0,
+  explain:"'different from' = khác với. Câu sau nói 'very special' nên cần nghĩa khác biệt."
+},
+{
+  id:12, section:"Exercise 1: Vocabulary & Grammar",
+  text:"This year's school festival is not ____ last year's festival. It is smaller and less exciting.",
+  trans:"Lễ hội trường năm nay không vui bằng lễ hội năm ngoái. Nó nhỏ hơn và kém thú vị hơn.",
+  options:["as fun as","fun as","different from"], answer:0,
+  explain:"So sánh bằng dạng phủ định: not as + adj + as. 'not as fun as' = không vui bằng."
+},
+{
+  id:13, section:"Exercise 1: Vocabulary & Grammar",
+  text:"The school library is ____ the second floor of the main building.",
+  trans:"Thư viện trường ở tầng hai của tòa nhà chính.",
+  options:["in","at","on"], answer:2,
+  explain:"'on the second floor' = ở tầng hai. Dùng giới từ 'on' với tầng."
+},
+{
+  id:14, section:"Exercise 1: Vocabulary & Grammar",
+  text:"The science students are doing experiments in the ____.",
+  trans:"Các học sinh khoa học đang làm thí nghiệm trong phòng thí nghiệm.",
+  options:["laboratory","museum","playground"], answer:0,
+  explain:"'laboratory' = phòng thí nghiệm, nơi làm thí nghiệm."
+},
+{
+  id:15, section:"Exercise 1: Vocabulary & Grammar",
+  text:"Our school has many modern ____, such as a library and a computer room.",
+  trans:"Trường chúng tôi có nhiều cơ sở vật chất hiện đại, như thư viện và phòng máy tính.",
+  options:["facilities","audiences","desserts"], answer:0,
+  explain:"'facilities' = cơ sở vật chất, tiện nghi. 'audiences' = khán giả, 'desserts' = món tráng miệng."
+},
+{
+  id:16, section:"Exercise 1: Vocabulary & Grammar",
+  text:"To enter that school, students must take an ____.",
+  trans:"Để vào trường đó, học sinh phải làm một bài thi đầu vào.",
+  options:["entrance exam","concert","painting"], answer:0,
+  explain:"'entrance exam' = kỳ thi đầu vào."
+},
+{
+  id:17, section:"Exercise 1: Vocabulary & Grammar",
+  text:"How ____ milk do you drink every morning?",
+  trans:"Mỗi sáng bạn uống bao nhiêu sữa?",
+  options:["many","much","lot"], answer:1,
+  explain:"'milk' là danh từ không đếm được nên dùng 'how much'."
+},
+{
+  id:18, section:"Exercise 1: Vocabulary & Grammar",
+  text:"There aren't ____ students in the library this afternoon. It's very quiet.",
+  trans:"Chiều nay không có học sinh nào trong thư viện. Nó rất yên tĩnh.",
+  options:["any","much","a"], answer:0,
+  explain:"Trong câu phủ định với danh từ đếm được số nhiều dùng 'any'."
+},
+{
+  id:19, section:"Exercise 1: Vocabulary & Grammar",
+  text:"Pho, bun cha and spring rolls are famous Vietnamese ____.",
+  trans:"Phở, bún chả và nem rán là những món ăn nổi tiếng của Việt Nam.",
+  options:["drinks","desserts","dishes"], answer:2,
+  explain:"'dishes' = món ăn. Phở, bún chả, nem rán là các món ăn."
+},
+{
+  id:20, section:"Exercise 1: Vocabulary & Grammar",
+  text:"The place where students can read and borrow books at school is the ____.",
+  trans:"Nơi học sinh có thể đọc và mượn sách ở trường là thư viện.",
+  options:["canteen","library","gym"], answer:1,
+  explain:"'library' = thư viện, nơi đọc và mượn sách."
+},
+{
+  id:21, section:"Exercise 1: Vocabulary & Grammar",
+  text:"There are some ____ in this soup such as potatoes, beef, pepper, etc.",
+  trans:"Có một số nguyên liệu trong món súp này như khoai tây, thịt bò, tiêu, v.v.",
+  options:["dishes","ingredients","information"], answer:1,
+  explain:"'ingredients' = nguyên liệu. Khoai tây, thịt bò, tiêu là nguyên liệu."
+},
+{
+  id:22, section:"Exercise 1: Vocabulary & Grammar",
+  text:"How many ____ do you want?",
+  trans:"Bạn muốn bao nhiêu hộp nước cam?",
+  options:["orange juice","bottle of orange juice","cartons of orange juice"], answer:2,
+  explain:"'How many' đi với danh từ đếm được số nhiều → 'cartons of orange juice' (hộp nước cam)."
+},
+{
+  id:23, section:"Exercise 1: Vocabulary & Grammar",
+  text:"Does she have ____ brothers or sisters?",
+  trans:"Cô ấy có anh chị em nào không?",
+  options:["a lot","some","any"], answer:2,
+  explain:"Trong câu hỏi dùng 'any' với danh từ đếm được số nhiều."
+},
+{
+  id:24, section:"Exercise 1: Vocabulary & Grammar",
+  text:"Would you like ____ apple?",
+  trans:"Bạn có muốn một quả táo không?",
+  options:["some","an","a"], answer:1,
+  explain:"'apple' bắt đầu bằng nguyên âm nên dùng 'an'."
+},
+{
+  id:25, section:"Exercise 1: Vocabulary & Grammar",
+  text:"Did she put a ____ of books on the shelf?",
+  trans:"Cô ấy có đặt một chồng sách lên kệ không?",
+  options:["lot","some","lots"], answer:0,
+  explain:"'a lot of' = nhiều. Ở đây có 'a' nên dùng 'a lot of books'."
+},
+{
+  id:26, section:"Exercise 1: Vocabulary & Grammar",
+  text:"I like coffee with ____ of milk.",
+  trans:"Tôi thích cà phê với nhiều sữa.",
+  options:["lot","lots","many"], answer:1,
+  explain:"'lots of' = nhiều (dùng với danh từ không đếm được như 'milk'). 'many' không đi với 'milk'."
+},
+{
+  id:27, section:"Exercise 1: Vocabulary & Grammar",
+  text:"You need eggs, flour, sugar, milk, and butter ____ pancakes.",
+  trans:"Bạn cần trứng, bột mì, đường, sữa và bơ để làm bánh pancake.",
+  options:["to make","making","make"], answer:0,
+  explain:"'to make' = để làm (mục đích). Cấu trúc: need + N + to V."
+},
+{
+  id:28, section:"Exercise 1: Vocabulary & Grammar",
+  text:"She wants to buy a ____ of tomatoes and two cabbages.",
+  trans:"Cô ấy muốn mua một cân cà chua và hai bắp cải.",
+  options:["kilo","glass","litre"], answer:0,
+  explain:"'a kilo of tomatoes' = một cân cà chua. 'glass' và 'litre' dùng cho chất lỏng."
+},
+{
+  id:29, section:"Exercise 1: Vocabulary & Grammar",
+  text:"You can add a half ____ of sugar into the mixture of flour and chocolate.",
+  trans:"Bạn có thể thêm nửa thìa cà phê đường vào hỗn hợp bột và sô-cô-la.",
+  options:["box","teaspoon","glass"], answer:1,
+  explain:"'a half teaspoon of sugar' = nửa thìa cà phê đường."
+},
+{
+  id:30, section:"Exercise 1: Vocabulary & Grammar",
+  text:"Can you tell me ____ this dish?",
+  trans:"Bạn có thể chỉ tôi cách nấu món này không?",
+  options:["to cook","how to cooking","how to cook"], answer:2,
+  explain:"Cấu trúc: how + to V. 'how to cook' = cách nấu."
+},
+{
+  id:31, section:"Exercise 1: Vocabulary & Grammar",
+  text:"Cakes in Viet Nam are made ____ butter, eggs, and flour.",
+  trans:"Bánh ở Việt Nam được làm từ bơ, trứng và bột mì.",
+  options:["from","in","of"], answer:0,
+  explain:"'be made from' = được làm từ (nguyên liệu bị biến đổi). 'made of' thường dùng khi nguyên liệu còn giữ hình dạng."
+},
+{
+  id:32, section:"Exercise 1: Vocabulary & Grammar",
+  text:"The eel soup that your father has just cooked tastes very ____.",
+  trans:"Món súp lươn mà bố bạn vừa nấu có vị rất ngon.",
+  options:["well","delicious","healthy"], answer:1,
+  explain:"'taste delicious' = có vị ngon. 'well' là trạng từ, 'healthy' không đi với 'taste' theo nghĩa này."
+},
+
+/* ---------- Exercise 2: Communication ---------- */
+{
+  id:33, section:"Exercise 2: Communication",
+  text:"Minh: \"What kind of music do you like, Lan?\"\nLan: \"____.\"",
+  trans:"Minh: \"Bạn thích loại nhạc nào, Lan?\"\nLan: \"____.\"",
+  options:["I have English on Monday.","I like pop music best.","It's on Nguyen Trai Street."], answer:1,
+  explain:"Câu hỏi về loại nhạc yêu thích → trả lời 'I like pop music best.'"
+},
+{
+  id:34, section:"Exercise 2: Communication",
+  text:"Nam: \"Can you play any musical instruments?\"\nHoa: \"____.\"",
+  trans:"Nam: \"Bạn có chơi được nhạc cụ nào không?\"\nHoa: \"____.\"",
+  options:["I'm going to the concert.","It's very cheap and tasty.","Yes, I can play the piano."], answer:2,
+  explain:"Câu hỏi Yes/No về khả năng chơi nhạc cụ → 'Yes, I can play the piano.'"
+},
+{
+  id:35, section:"Exercise 2: Communication",
+  text:"Mai: \"____.\"\nNam: \"We need six bottles of water for the picnic.\"",
+  trans:"Mai: \"____.\"\nNam: \"Chúng ta cần sáu chai nước cho buổi dã ngoại.\"",
+  options:["How many bottles of water do we need?","When do we go on the picnic?","Where is the picnic?"], answer:0,
+  explain:"Câu trả lời nói về số lượng 'six bottles' → câu hỏi phải là 'How many bottles of water do we need?'"
+},
+{
+  id:36, section:"Exercise 2: Communication",
+  text:"Chef: \"____.\"\nStudent: \"We need one kilo of rice for this dish.\"",
+  trans:"Đầu bếp: \"____.\"\nHọc sinh: \"Chúng ta cần một cân gạo cho món này.\"",
+  options:["How often do we cook this dish?","How much rice do we need for this dish?","How many rice do we need for this dish?"], answer:1,
+  explain:"'rice' không đếm được → dùng 'How much rice'. Câu trả lời nói về số lượng gạo."
+},
+
+/* ---------- Exercise 3: Conversation ordering ---------- */
+{
+  id:37, section:"Exercise 3: Arrange the conversation",
+  text:"(Music & Arts)\na. Lan: Great idea! I really want to hear the school band.\nb. Minh: Do you want to go to the music show at school this Saturday, Lan?\nc. Minh: Let's meet at the school gate at 6.30 p.m.",
+  trans:"Sắp xếp đoạn hội thoại về Âm nhạc & Nghệ thuật.",
+  options:["a-b-c","b-a-c","c-a-b"], answer:1,
+  explain:"Minh mời (b) → Lan đồng ý (a) → Minh hẹn gặp (c). Thứ tự đúng: b-a-c."
+},
+{
+  id:38, section:"Exercise 3: Arrange the conversation",
+  text:"(Vietnamese Food & Drink)\na. Waiter: Here you are. Enjoy your meal!\nb. Customer: I'd like a bowl of chicken pho, please.\nc. Waiter: What would you like to eat?",
+  trans:"Sắp xếp đoạn hội thoại về Đồ ăn & Thức uống Việt Nam.",
+  options:["c-b-a","a-b-c","b-c-a"], answer:0,
+  explain:"Waiter hỏi (c) → Customer gọi món (b) → Waiter mang ra (a). Thứ tự đúng: c-b-a."
+},
+{
+  id:39, section:"Exercise 3: Arrange the conversation",
+  text:"(The first university in Viet Nam)\na. Guide: It was also a place to honor many famous scholars.\nb. Student: Why is the Temple of Literature an important place in Viet Nam?\nc. Guide: Because it is the first university of our country.",
+  trans:"Sắp xếp đoạn hội thoại về Trường đại học đầu tiên ở Việt Nam.",
+  options:["b-a-c","b-c-a","c-b-a"], answer:1,
+  explain:"Student hỏi lý do (b) → Guide trả lời 'Because...' (c) → Guide bổ sung thêm (a). Thứ tự đúng: b-c-a."
+},
+
+/* ---------- Exercise 4: Signs ---------- */
+{
+  id:40, section:"Exercise 4: Signs & Notices",
+  text:"What does this sign tell students?",
+  trans:"Biển báo này nói gì với học sinh?",
+  sign:"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='170' height='170'><rect width='170' height='170' fill='white' stroke='red' stroke-width='4'/><circle cx='85' cy='65' r='45' fill='none' stroke='red' stroke-width='6'/><line x1='53' y1='33' x2='117' y2='97' stroke='red' stroke-width='6'/><rect x='70' y='48' width='30' height='40' rx='4' fill='black'/><text x='85' y='140' font-size='18' font-weight='bold' fill='red' text-anchor='middle'>NO CELL PHONE</text><text x='85' y='160' font-size='14' font-weight='bold' fill='red' text-anchor='middle'>USE IN SCHOOL ZONE</text></svg>",
+  options:["They can use their phones anywhere at school.","They mustn't use their phones in this area.","They must turn off the school bell."], answer:1,
+  explain:"Biển 'NO CELL PHONE USE IN SCHOOL ZONE' = Cấm sử dụng điện thoại trong khu vực trường. Nghĩa là học sinh không được dùng điện thoại ở khu vực này."
+},
+{
+  id:41, section:"Exercise 4: Signs & Notices",
+  text:"What should people do when they see this sign?",
+  trans:"Mọi người nên làm gì khi thấy biển báo này?",
+  sign:"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='150'><rect width='200' height='150' fill='%23416b3f'/><rect x='10' y='10' width='180' height='130' fill='none' stroke='%23d4af37' stroke-width='3'/><text x='100' y='45' font-size='16' font-weight='bold' fill='%23f5e6c8' text-anchor='middle'>PLEASE...</text><text x='100' y='75' font-size='16' font-weight='bold' fill='%23f5e6c8' text-anchor='middle'>KEEP OFF</text><text x='100' y='105' font-size='16' font-weight='bold' fill='%23f5e6c8' text-anchor='middle'>THE GRASS</text></svg>",
+  options:["They should not walk on the grass.","They should sit and play on the grass.","They must water the grass."], answer:0,
+  explain:"'KEEP OFF THE GRASS' = Tránh xa bãi cỏ / Không giẫm lên cỏ. Mọi người không nên đi trên cỏ."
+},
+{
+  id:42, section:"Exercise 4: Signs & Notices",
+  text:"Who can go into this area?",
+  trans:"Ai có thể đi vào khu vực này?",
+  sign:"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='170' height='170'><circle cx='85' cy='85' r='80' fill='white' stroke='red' stroke-width='10'/><line x1='30' y1='30' x2='140' y2='140' stroke='red' stroke-width='10'/><circle cx='85' cy='55' r='15' fill='black'/><rect x='75' y='70' width='20' height='45' fill='black'/><line x1='75' y1='80' x2='55' y2='105' stroke='black' stroke-width='8'/><line x1='95' y1='80' x2='115' y2='105' stroke='black' stroke-width='8'/><line x1='80' y1='115' x2='65' y2='150' stroke='black' stroke-width='8'/><line x1='90' y1='115' x2='105' y2='150' stroke='black' stroke-width='8'/></svg>",
+  options:["Only students can enter.","Nobody is allowed to enter.","Teachers and parents can enter."], answer:1,
+  explain:"Biển tròn đỏ có gạch chéo và hình người đi bộ = Cấm đi bộ / Cấm vào. Không ai được phép đi vào khu vực này."
+},
+{
+  id:43, section:"Exercise 4: Signs & Notices",
+  text:"What does this sign ask you to do?",
+  trans:"Biển báo này yêu cầu bạn làm gì?",
+  sign:"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='170' height='170'><circle cx='85' cy='85' r='80' fill='%231e88e5'/><rect x='95' y='45' width='35' height='20' rx='4' fill='white'/><rect x='105' y='65' width='15' height='15' fill='white'/><circle cx='112' cy='85' r='6' fill='white'/><circle cx='120' cy='95' r='5' fill='white'/><circle cx='100' cy='98' r='5' fill='white'/><circle cx='108' cy='108' r='5' fill='white'/><path d='M55 110 Q70 70 95 90 Q80 115 55 110Z' fill='white'/><path d='M40 125 Q70 95 110 115 Q85 140 40 125Z' fill='white'/></svg>",
+  options:["Wash your hands to keep them clean.","Wear a hat in the classroom.","Do not use soap and water."], answer:0,
+  explain:"Biển xanh có hình vòi nước và đôi bàn tay đang rửa = Hãy rửa tay để giữ sạch."
+},
+
+/* ---------- Exercise 5: Cloze ---------- */
+{
+  id:44, section:"Exercise 5: Cloze – School music day",
+  text:"Do you enjoy (1) ____ to school events?",
+  trans:"Bạn có thích đi đến các sự kiện của trường không?",
+  options:["go","going","goes"], answer:1,
+  explain:"'enjoy + V-ing' = thích làm gì. → 'enjoy going'."
+},
+{
+  id:45, section:"Exercise 5: Cloze – School music day",
+  text:"It takes place (2) ____ the school hall.",
+  trans:"Nó diễn ra ở hội trường của trường.",
+  options:["in","on","at"], answer:0,
+  explain:"'in the school hall' = trong hội trường (không gian kín)."
+},
+{
+  id:46, section:"Exercise 5: Cloze – School music day",
+  text:"This year's show was (3) ____ than last year's because there were more singers and a school band.",
+  trans:"Chương trình năm nay thú vị hơn năm ngoái vì có nhiều ca sĩ hơn và có ban nhạc của trường.",
+  options:["exciting","more exciting","the most exciting"], answer:1,
+  explain:"Có 'than' → so sánh hơn. 'exciting' là tính từ dài → 'more exciting'."
+},
+{
+  id:47, section:"Exercise 5: Cloze – School music day",
+  text:"The hall was very (4) ____, but everyone was happy and clapped loudly.",
+  trans:"Hội trường rất đông, nhưng mọi người đều vui vẻ và vỗ tay lớn.",
+  options:["crowded","empty","dangerous"], answer:0,
+  explain:"'crowded' = đông đúc. Câu sau nói 'everyone was happy' nên hội trường đông người."
+},
+{
+  id:48, section:"Exercise 5: Cloze – School music day",
+  text:"Music Day is different (5) ____ Sports Day because it is about music, not games.",
+  trans:"Ngày Âm nhạc khác với Ngày Thể thao vì nó về âm nhạc, không phải trò chơi.",
+  options:["to","like","from"], answer:2,
+  explain:"'different from' = khác với."
+},
+
+/* ---------- Exercise 6: Reading ---------- */
+{
+  id:49, section:"Exercise 6: Reading – Temple of Literature",
+  text:"Where did the class visit last month?",
+  trans:"Lớp học đã đến thăm nơi nào vào tháng trước?",
+  options:["A history museum in Ho Chi Minh City.","The Temple of Literature in Ha Noi.","A modern university in Da Nang."], answer:1,
+  explain:"Đoạn văn mở đầu: 'Last month, my class visited the Temple of Literature in Ha Noi.'"
+},
+{
+  id:50, section:"Exercise 6: Reading – Temple of Literature",
+  text:"How did the students feel before the visit?",
+  trans:"Các học sinh cảm thấy thế nào trước chuyến đi?",
+  options:["Bored.","Worried.","Excited."], answer:2,
+  explain:"Đoạn văn: '...so we were very excited.'"
+},
+{
+  id:51, section:"Exercise 6: Reading – Temple of Literature",
+  text:"What is the Temple of Literature?",
+  trans:"Văn Miếu – Quốc Tử Giám là gì?",
+  options:["The first university in Viet Nam.","The largest theatre in Ha Noi.","A famous art museum."], answer:0,
+  explain:"Đoạn văn: '...it is the first university in Viet Nam.'"
+},
+{
+  id:52, section:"Exercise 6: Reading – Temple of Literature",
+  text:"What were written on the stone stelae?",
+  trans:"Trên các bia đá có khắc gì?",
+  options:["The names of the tour guides.","The names of famous painters.","The names of successful students."], answer:2,
+  explain:"Đoạn văn: 'The names of successful students in the past were written on these stelae.'"
+},
+{
+  id:53, section:"Exercise 6: Reading – Temple of Literature",
+  text:"How did the students feel at the end of the trip?",
+  trans:"Cuối chuyến đi, các học sinh cảm thấy thế nào?",
+  options:["Proud of their country's tradition of learning.","Tired and unhappy.","Hungry and sleepy."], answer:0,
+  explain:"Đoạn văn: 'At the end of the trip, everyone felt proud of our country's tradition of learning.'"
+},
+
+/* ---------- Exercise 7: Writing – ordering ---------- */
+{
+  id:54, section:"Exercise 7: Writing – paragraph ordering",
+  text:"Choose the best order to make a paragraph \"Our Music Club\".\na. Then we sing some songs and practise with our instruments.\nb. Hello, my name is Linh and I am a member of the school music club.\nc. Do you know what we do every Friday afternoon in the music room?\nd. We meet there to practise together and learn new songs.",
+  trans:"Chọn thứ tự đúng để tạo thành đoạn văn \"Câu lạc bộ Âm nhạc của chúng tôi\".",
+  options:["b - c - d - a","c - b - d - a","b - d - c - a"], answer:0,
+  explain:"Mở đầu giới thiệu (b) → đặt câu hỏi dẫn dắt (c) → giải thích hoạt động (d) → tiếp nối (a). Thứ tự: b-c-d-a."
+},
+{
+  id:55, section:"Exercise 7: Writing – complete paragraph",
+  text:"Choose the best sentence to complete the paragraph in Question 54.",
+  trans:"Chọn câu hay nhất để hoàn thành đoạn văn ở câu 54.",
+  options:["Our school doesn't have a music room.","I never listen to any music in my free time.","I really enjoy the club because it makes me more confident on stage."], answer:2,
+  explain:"Câu C phù hợp với chủ đề và mang nghĩa tích cực về câu lạc bộ âm nhạc."
+},
+{
+  id:56, section:"Exercise 7: Writing – paragraph ordering",
+  text:"Choose the best order to make a paragraph \"A Trip to the Temple of Literature\".\na. Last Sunday, my class visited the Temple of Literature in Ha Noi.\nb. Have you ever seen the old gates and beautiful courtyards there?\nc. Then we saw the stone turtles, read the names on the stelae and took lots of photos.\nd. First, we listened to our tour guide as she told us about the history of the temple.",
+  trans:"Chọn thứ tự đúng để tạo thành đoạn văn \"Một chuyến đi đến Văn Miếu\".",
+  options:["a - b - d - c","b - a - d - c","a - d - b - c"], answer:0,
+  explain:"Mở đầu chuyến đi (a) → câu hỏi gợi mở (b) → 'First' (d) → 'Then' (c). Thứ tự: a-b-d-c."
+},
+{
+  id:57, section:"Exercise 7: Writing – complete paragraph",
+  text:"Choose the best sentence to complete the paragraph in Question 56.",
+  trans:"Chọn câu hay nhất để hoàn thành đoạn văn ở câu 56.",
+  options:["My favourite food is fried chicken and chips.","I usually watch cartoons on TV every evening.","It was an interesting trip and we learned a lot about Vietnamese history."], answer:2,
+  explain:"Câu C kết thúc đoạn văn về chuyến đi một cách hợp lý."
+},
+
+/* ---------- Exercise 8: Rewriting (same meaning) ---------- */
+{
+  id:58, section:"Exercise 8: Same meaning",
+  text:"Lan sings like a professional singer.",
+  trans:"Lan hát như một ca sĩ chuyên nghiệp.",
+  options:["Lan sings as professionally as a singer.","Lan sings differently from a professional singer.","Lan doesn't like professional singers."], answer:0,
+  explain:"'sing like a professional singer' = hát như ca sĩ chuyên nghiệp → 'sings as professionally as a singer' (hát chuyên nghiệp như ca sĩ)."
+},
+{
+  id:59, section:"Exercise 8: Same meaning",
+  text:"A bicycle is different from a motorbike.",
+  trans:"Xe đạp khác với xe máy.",
+  options:["A bicycle is as fast as a motorbike.","A bicycle is like a motorbike.","A bicycle is not the same as a motorbike."], answer:2,
+  explain:"'different from' = 'not the same as' (khác với = không giống như)."
+},
+{
+  id:60, section:"Exercise 8: Same meaning",
+  text:"Living in the city is different from living in the countryside.",
+  trans:"Sống ở thành phố khác với sống ở nông thôn.",
+  options:["Living in the city is like living in the countryside.","Living in the city is not the same as living in the countryside.","Living in the city is as quiet as living in the countryside."], answer:1,
+  explain:"'different from' = 'not the same as'."
+},
+{
+  id:61, section:"Exercise 8: Same meaning",
+  text:"There are many pictures on the wall of the art room.",
+  trans:"Có nhiều bức tranh trên tường phòng nghệ thuật.",
+  options:["There are a lot of pictures on the wall of the art room.","There is much pictures on the wall of the art room.","There aren't any pictures on the wall of the art room."], answer:0,
+  explain:"'many' = 'a lot of' (nhiều). 'pictures' đếm được số nhiều."
+},
+{
+  id:62, section:"Exercise 8: Same meaning",
+  text:"We don't have any noodles for dinner.",
+  trans:"Chúng tôi không có mì cho bữa tối.",
+  options:["We have some noodles for dinner.","There aren't any noodles for dinner.","There is a lot of noodles for dinner."], answer:1,
+  explain:"'We don't have any noodles' = 'There aren't any noodles' (không có mì)."
+},
+{
+  id:63, section:"Exercise 8: Same meaning",
+  text:"There is a lot of orange juice in the fridge.",
+  trans:"Có nhiều nước cam trong tủ lạnh.",
+  options:["We have many orange juice in the fridge.","We don't have any orange juice in the fridge.","We have a lot of orange juice in the fridge."], answer:2,
+  explain:"'There is a lot of...' = 'We have a lot of...' (có nhiều). 'orange juice' không đếm được nên không dùng 'many'."
+},
+{
+  id:64, section:"Exercise 8: Same meaning",
+  text:"We usually have lunch at noon.",
+  trans:"Chúng tôi thường ăn trưa vào buổi trưa.",
+  options:["We usually have lunch in noon.","We usually have lunch at 12 o'clock.","We usually have lunch on noon."], answer:1,
+  explain:"'at noon' = 'at 12 o'clock' (vào buổi trưa/12 giờ)."
+},
+{
+  id:65, section:"Exercise 8: Same meaning",
+  text:"My sister was born in 2010.",
+  trans:"Chị tôi sinh năm 2010.",
+  options:["My sister's birth year is 2010.","My sister was born on 2010.","My sister was born at 2010."], answer:0,
+  explain:"'was born in 2010' = năm sinh là 2010. Dùng 'in' với năm."
+},
+
+/* ---------- Exercise 9: Rearrange words ---------- */
+{
+  id:66, section:"Exercise 9: Rearrange words",
+  text:"as / music / big / the / room / as / is / art / the / room /",
+  trans:"Sắp xếp các từ thành câu hoàn chỉnh.",
+  options:["The music room is as big as the art room.","The music room as is big as the art room.","The music room is as big the art room as."], answer:0,
+  explain:"Cấu trúc so sánh bằng: S + be + as + adj + as + O. → 'The music room is as big as the art room.'"
+},
+{
+  id:67, section:"Exercise 9: Rearrange words",
+  text:"school / old / different / my / from / is / new / my / school /",
+  trans:"Sắp xếp các từ thành câu hoàn chỉnh.",
+  options:["My new school is different my old from school.","My new school different from is my old school.","My new school is different from my old school."], answer:2,
+  explain:"Cấu trúc: S + be + different from + O. → 'My new school is different from my old school.'"
+},
+{
+  id:68, section:"Exercise 9: Rearrange words",
+  text:"exciting / concert / the / school / than / more / music / is / festival / the /",
+  trans:"Sắp xếp các từ thành câu hoàn chỉnh.",
+  options:["The music festival is more exciting than the school concert.","The music festival is exciting than more the school concert.","The music festival is exciting more than the school concert."], answer:0,
+  explain:"So sánh hơn: S + be + more + adj + than + O. → 'The music festival is more exciting than the school concert.'"
+},
+{
+  id:69, section:"Exercise 9: Rearrange words",
+  text:"photos / you / how / take / many / did / at / the / Temple / of / Literature /",
+  trans:"Sắp xếp các từ thành câu hoàn chỉnh.",
+  options:["How many did you take photos at the Temple of Literature?","How many photos you did take at the Temple of Literature?","How many photos did you take at the Temple of Literature?"], answer:2,
+  explain:"Câu hỏi Wh-: How many + N + did + S + V? → 'How many photos did you take at the Temple of Literature?'"
+},
+{
+  id:70, section:"Exercise 9: Rearrange words",
+  text:"rice / much / you / how / eat / do / for / dinner /",
+  trans:"Sắp xếp các từ thành câu hoàn chỉnh.",
+  options:["How much do you eat rice for dinner?","How much rice do you eat for dinner?","How much rice you do eat for dinner?"], answer:1,
+  explain:"Câu hỏi: How much + N(không đếm được) + do + S + V? → 'How much rice do you eat for dinner?'"
+},
+{
+  id:71, section:"Exercise 9: Rearrange words",
+  text:"don't / we / any / have / today / concerts / school /",
+  trans:"Sắp xếp các từ thành câu hoàn chỉnh.",
+  options:["We don't have any school concerts today.","We have don't any school concerts today.","We don't have school any concerts today."], answer:0,
+  explain:"Câu phủ định: S + don't + V + any + N. → 'We don't have any school concerts today.'"
+},
+{
+  id:72, section:"Exercise 9: Rearrange words",
+  text:"listens / of / a / to / music / lot / she / in / free / her / time /",
+  trans:"Sắp xếp các từ thành câu hoàn chỉnh.",
+  options:["She listens a lot of music to in her free time.","She listens to a lot of music in her free time.","She listens a lot of music in to her free time."], answer:1,
+  explain:"'listen to + music', 'a lot of music', 'in her free time'. → 'She listens to a lot of music in her free time.'"
+},
+{
+  id:73, section:"Exercise 9: Rearrange words",
+  text:"guitar / plays / he / like / the / musician / real / a /",
+  trans:"Sắp xếp các từ thành câu hoàn chỉnh.",
+  options:["He plays guitar as a real musician.","He plays the guitar the same real musician.","He plays the guitar like a real musician."], answer:2,
+  explain:"'play the guitar' và 'like a real musician' (như một nhạc sĩ thực thụ). → 'He plays the guitar like a real musician.'"
+}
+];
+
+/* =========================================================
+   STATE
+   ========================================================= */
+let mode = 'study';           // 'study' | 'test'
+let userAnswers = {};         // id -> selected index
+let submitted = false;
+
+/* =========================================================
+   RENDER
+   ========================================================= */
+const quizArea = document.getElementById('quizArea');
+const resultArea = document.getElementById('resultArea');
+const btnSubmit = document.getElementById('btnSubmit');
+const progressText = document.getElementById('progressText');
+const progressFill = document.getElementById('progressFill');
+const scoreText = document.getElementById('scoreText');
+
+function switchMode(newMode){
+  if(mode === newMode && !submitted) return;
+  mode = newMode;
+  document.getElementById('tabStudy').classList.toggle('active', mode==='study');
+  document.getElementById('tabTest').classList.toggle('active', mode==='test');
+  resetAll(true);
+}
+
+function resetAll(silent){
+  userAnswers = {};
+  submitted = false;
+  resultArea.innerHTML = '';
+  btnSubmit.style.display = mode==='test' ? 'inline-block' : 'none';
+  renderQuestions();
+  updateProgress();
+  if(!silent) window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function renderQuestions(){
+  quizArea.innerHTML = '';
+  let lastSection = '';
+  QUESTIONS.forEach(q => {
+    if(q.section !== lastSection){
+      lastSection = q.section;
+      const h = document.createElement('div');
+      h.className = 'section-title';
+      h.textContent = q.section;
+      quizArea.appendChild(h);
+    }
+    quizArea.appendChild(buildQuestionCard(q));
+  });
+}
+
+function buildQuestionCard(q){
+  const card = document.createElement('div');
+  card.className = 'q-card';
+  card.id = 'q-' + q.id;
+
+  const head = document.createElement('div');
+  head.className = 'q-text';
+  head.innerHTML = `<span class="q-num">Câu ${q.id}.</span> ${escapeHtml(q.text).replace(/\n/g,'<br>')}`;
+  card.appendChild(head);
+
+  const transDiv = document.createElement('div');
+  transDiv.className = 'q-trans';
+  transDiv.textContent = q.trans;
+  card.appendChild(transDiv);
+
+  if(q.sign){
+    const img = document.createElement('img');
+    img.src = q.sign;
+    img.className = 'sign-img';
+    img.alt = 'Sign';
+    card.appendChild(img);
+  }
+
+  const optWrap = document.createElement('div');
+  optWrap.className = 'options';
+
+  q.options.forEach((optText, idx) => {
+    const label = document.createElement('label');
+    label.className = 'opt';
+    label.dataset.qid = q.id;
+    label.dataset.idx = idx;
+
+    const input = document.createElement('input');
+    input.type = 'radio';
+    input.name = 'q_' + q.id;
+    input.value = idx;
+    input.onchange = () => onSelect(q.id, idx);
+
+    const letter = document.createElement('span');
+    letter.className = 'letter';
+    letter.textContent = String.fromCharCode(65 + idx) + '.';
+
+    const txt = document.createElement('span');
+    txt.innerHTML = escapeHtml(optText).replace(/\n/g,'<br>');
+
+    label.appendChild(input);
+    label.appendChild(letter);
+    label.appendChild(txt);
+    optWrap.appendChild(label);
+  });
+
+  card.appendChild(optWrap);
+
+  const fb = document.createElement('div');
+  fb.className = 'feedback';
+  fb.id = 'fb-' + q.id;
+  card.appendChild(fb);
+
+  return card;
+}
+
+function escapeHtml(s){
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/* =========================================================
+   ANSWER HANDLING
+   ========================================================= */
+function onSelect(qid, idx){
+  if(submitted) return;
+  userAnswers[qid] = idx;
+
+  if(mode === 'study'){
+    showFeedback(qid, idx);
+    lockQuestion(qid);
+  }
+  updateProgress();
+}
+
+function showFeedback(qid, selectedIdx){
+  const q = QUESTIONS.find(x => x.id === qid);
+  const fb = document.getElementById('fb-' + qid);
+  const isCorrect = selectedIdx === q.answer;
+
+  // highlight options
+  document.querySelectorAll(`.opt[data-qid="${qid}"]`).forEach(el => {
+    const i = parseInt(el.dataset.idx);
+    el.classList.add('disabled');
+    if(i === q.answer) el.classList.add('correct');
+    if(i === selectedIdx && !isCorrect) el.classList.add('wrong');
+    el.querySelector('input').disabled = true;
+  });
+
+  fb.className = 'feedback show ' + (isCorrect ? 'correct' : 'wrong');
+  const chosenLetter = String.fromCharCode(65 + selectedIdx);
+  const correctLetter = String.fromCharCode(65 + q.answer);
+
+  if(isCorrect){
+    fb.innerHTML = `<span class="label">✅ Chính xác!</span>
+      <div class="explain"><b>Giải thích:</b> ${escapeHtml(q.explain)}</div>
+      <div class="trans"><b>Dịch nghĩa:</b> ${escapeHtml(q.trans)}</div>`;
+  } else {
+    fb.innerHTML = `<span class="label">❌ Sai rồi!</span> Bạn chọn <b>${chosenLetter}</b>, đáp án đúng là <b>${correctLetter}</b>.
+      <div class="explain"><b>Giải thích:</b> ${escapeHtml(q.explain)}</div>
+      <div class="trans"><b>Dịch nghĩa:</b> ${escapeHtml(q.trans)}</div>`;
+  }
+}
+
+function lockQuestion(qid){
+  document.querySelectorAll(`.opt[data-qid="${qid}"]`).forEach(el => {
+    el.classList.add('disabled');
+    el.querySelector('input').disabled = true;
+  });
+}
+
+/* =========================================================
+   PROGRESS
+   ========================================================= */
+function updateProgress(){
+  const total = QUESTIONS.length;
+  const answered = Object.keys(userAnswers).length;
+  let correct = 0;
+  QUESTIONS.forEach(q => {
+    if(userAnswers[q.id] === q.answer) correct++;
+  });
+
+  progressText.textContent = `Đã làm: ${answered}/${total}`;
+  progressFill.style.width = (answered/total*100) + '%';
+  scoreText.textContent = `Đúng: ${correct}/${total}`;
+}
+
+/* =========================================================
+   SUBMIT TEST
+   ========================================================= */
+function submitTest(){
+  if(mode !== 'test') return;
+  if(submitted) return;
+
+  const unanswered = QUESTIONS.length - Object.keys(userAnswers).length;
+  if(unanswered > 0){
+    if(!confirm(`Còn ${unanswered} câu chưa làm. Bạn có chắc muốn nộp bài?`)) return;
+  }
+
+  submitted = true;
+  btnSubmit.style.display = 'none';
+
+  let correct = 0;
+  QUESTIONS.forEach(q => {
+    const selected = userAnswers[q.id];
+    if(selected !== undefined) showFeedback(q.id, selected);
+    else {
+      // show correct answer only
+      const fb = document.getElementById('fb-' + q.id);
+      document.querySelectorAll(`.opt[data-qid="${q.id}"]`).forEach(el => {
+        el.classList.add('disabled');
+        if(parseInt(el.dataset.idx) === q.answer) el.classList.add('correct');
+        el.querySelector('input').disabled = true;
+      });
+      fb.className = 'feedback show wrong';
+      fb.innerHTML = `<span class="label">⚠️ Chưa làm!</span> Đáp án đúng là <b>${String.fromCharCode(65+q.answer)}</b>.
+        <div class="explain"><b>Giải thích:</b> ${escapeHtml(q.explain)}</div>
+        <div class="trans"><b>Dịch nghĩa:</b> ${escapeHtml(q.trans)}</div>`;
+    }
+    if(selected === q.answer) correct++;
+  });
+
+  updateProgress();
+
+  const total = QUESTIONS.length;
+  const percent = Math.round(correct/total*100);
+  let grade = '';
+  if(percent >= 90) grade = '🏆 Xuất sắc!';
+  else if(percent >= 80) grade = '🌟 Rất tốt!';
+  else if(percent >= 65) grade = '👍 Khá tốt!';
+  else if(percent >= 50) grade = '📚 Cần cố gắng thêm!';
+  else grade = '💪 Hãy ôn luyện lại nhé!';
+
+  resultArea.innerHTML = `
+    <div class="result-box">
+      <div class="score-big">${correct} / ${total}</div>
+      <div class="score-sub">Điểm: ${percent}% · ${grade}</div>
+      <div style="margin-top:12px; color:#4b5563; font-size:.95rem">
+        Xem giải thích và dịch nghĩa ở từng câu bên dưới. Nhấn "Làm lại từ đầu" để thử lần nữa.
+      </div>
+    </div>`;
+
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* =========================================================
+   WRITING SECTION (mẫu)
+   ========================================================= */
+const WRITING_TASKS = [
+  {
+    title: "Exercise 10.1 – Viết thư mời đến Street Painting Festival",
+    prompt: "Write a letter to invite someone to a street painting festival, using the following cues:\n468 Lang St, Ha Noi – Dec 24, 2025 – Hi..., I'm writing to invite you to the Street Painting Festival. It starts at 9 o'clock on Sunday morning at Central Road. We can meet street artists and draw pictures on the street. Let's meet at 8:45 a.m so we won't be late. Hope you can come! Looking forward to seeing you there. Best, ...",
+    sample: `468 Lang St, Ha Noi
+Dec 24, 2025
+
+Hi Nam,
+
+I'm writing to invite you to the Street Painting Festival.
+
+It starts at 9 o'clock on Sunday morning at Central Road. We can meet street artists and draw pictures on the street.
+
+Let's meet at 8:45 a.m so we won't be late.
+
+Hope you can come!
+
+Looking forward to seeing you there.
+
+Best,
+Linh`
+  },
+  {
+    title: "Exercise 10.2 – Viết đoạn văn về thói quen ăn uống",
+    prompt: "Write a paragraph of about 70 words about the eating habits in your area.\nGợi ý: What do people in your area usually eat for breakfast? What do they often have for lunch and dinner? What food do they like eating? Do they eat a lot of vegetables and fruit? Do they often eat fast food? Do you think people in your area have healthy eating habits? Why?",
+    sample: `People in my area have different eating habits. For breakfast, most people usually eat pho, bread or rice with eggs. For lunch and dinner, they often have rice with vegetables, fish or meat. People here like eating spring rolls and bun cha. They eat a lot of vegetables and fruit every day. They don't often eat fast food because it is not good for their health. I think people in my area have healthy eating habits because they eat fresh food and vegetables every day.`
+  }
+];
+
+const writingArea = document.getElementById('writingArea');
+WRITING_TASKS.forEach((task, i) => {
+  const card = document.createElement('div');
+  card.className = 'writing-card';
+  card.innerHTML = `
+    <div class="q-text">${escapeHtml(task.title)}</div>
+    <div class="q-trans" style="white-space:pre-line">${escapeHtml(task.prompt)}</div>
+    <textarea placeholder="Nhập bài viết của bạn ở đây..."></textarea>
+    <div style="margin-top:8px">
+      <button class="btn btn-ghost" onclick="toggleSample(${i})">👁️ Xem bài mẫu</button>
+    </div>
+    <div class="sample-answer" id="sample-${i}">
+      <b>📝 Bài mẫu tham khảo:</b>
+      <pre style="white-space:pre-wrap; margin:0; font-family:inherit">${escapeHtml(task.sample)}</pre>
+    </div>`;
+  writingArea.appendChild(card);
+});
+
+function toggleSample(i){
+  const el = document.getElementById('sample-' + i);
+  el.classList.toggle('show');
+}
+
+/* =========================================================
+   INIT
+   ========================================================= */
+resetAll(true);
+</script>
+</body>
+</html>
